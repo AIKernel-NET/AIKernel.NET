@@ -2,8 +2,9 @@
 id: ivfscapabilitycontracts
 title: "Vfs Capability Contracts"
 created: 2026-05-09
-updated: 2026-06-04
+updated: 2026-11-29
 published: 2026-05-16
+documentation_target: "0.3.0"
 version: "0.0.4"
 edition: "Draft"
 status: "Refactor"
@@ -41,11 +42,11 @@ These contracts are owned by `AIKernel.Abstractions` while preserving the public
 | `IQueryableVfsSession` | Execute provider-defined Vfs queries. |
 
 ## Compatibility Contracts
-`IVfsFile`, `IVfsDirectory`, and `IVfsSession` remain as composite compatibility contracts.
+`IVfsFile` and `IVfsDirectory` remain as composite compatibility contracts.
 
 - `IVfsFile` extends `IReadableVfsFile`.
 - `IVfsDirectory` extends `INavigableVfsDirectory` and keeps legacy directory return types.
-- `IVfsSession` composes readable, writable, deletable, navigable, queryable, and async-disposable session capabilities.
+- `IVfsSessionHandle` extends `IAsyncDisposable`. Each session implements only the capabilities it supports.
 
 ## Fail-Closed Rule
 A caller must check the required capability interface before executing an operation. If the capability is absent, execution must be denied before side effects begin.

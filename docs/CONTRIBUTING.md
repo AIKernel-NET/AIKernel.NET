@@ -137,7 +137,7 @@ CI runs build and tests to ensure baseline quality.
 ---
 
 ## Release process
-- Follow semantic versioning for packages
+- Follow the [versioning rules](guidelines/AIKERNEL_DEVELOPMENT_GUIDELINES.md) for public NuGet packages
 - Document breaking changes and migration steps
 - Maintain compatibility where possible
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "aikernel-development",
-  "sdkVersion": "0.1.4",
+  "sdkVersion": "0.3.0",
   "skill": "https://aikernel.net/ai/SKILL.md",
   "guides": {
     "ja": "https://aikernel.net/ai/",
@@ -11,9 +11,10 @@
     "dotnet": {
       "targetFramework": "net10.0",
       "id": "AIKernel.Core",
-      "version": "0.1.4",
-      "install": "dotnet add package AIKernel.Core --version 0.1.4",
-      "registry": "https://www.nuget.org/packages/AIKernel.Core/0.1.4"
+      "version": "0.3.0",
+      "install": "dotnet add package AIKernel.Core --version 0.3.0",
+      "source": "local-feed",
+      "registry": "https://www.nuget.org/packages/AIKernel.Core/"
     },
     "python": {
       "id": "aikernel-net",
@@ -32,8 +33,8 @@
       "en": "https://aikernel.net/docs/overview/quick-start/"
     },
     "migration": {
-      "ja": "https://aikernel.net/docs/overview/upgrade-0-1-4-jp/",
-      "en": "https://aikernel.net/docs/overview/upgrade-0-1-4/"
+      "ja": "https://aikernel.net/docs/overview/upgrade-0-3-0-jp/",
+      "en": "https://aikernel.net/docs/overview/upgrade-0-3-0/"
     },
     "architecture": {
       "ja": "https://aikernel.net/docs/architecture/module-map-jp/",
@@ -69,5 +70,14 @@
     "control": "https://github.com/AIKernel-NET/AIKernel.Control",
     "tools": "https://github.com/AIKernel-NET/AIKernel.Tools",
     "examples": "https://github.com/AIKernel-NET/AIKernel.Demo"
+  },
+  "frozenPackages": {
+    "AIKernel.Enums": "0.3.0",
+    "AIKernel.Dtos": "0.3.0",
+    "AIKernel.Abstractions": "0.3.0",
+    "AIKernel.Common": "0.3.0",
+    "AIKernel.Core": "0.3.0",
+    "AIKernel.Kernel": "0.3.0",
+    "AIKernel.Providers.LocalLlm": "0.3.0"
   }
 }

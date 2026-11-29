@@ -2,8 +2,9 @@
 id: ivfscapabilitycontracts
 title: "Vfs Capability Contracts"
 created: 2026-05-09
-updated: 2026-06-04
+updated: 2026-11-29
 published: 2026-05-16
+documentation_target: "0.3.0"
 version: "0.0.4"
 edition: "Draft"
 status: "Refactor"
@@ -41,11 +42,11 @@ Vfs capability contract は、ファイルシステム権限を型システム�
 | `IQueryableVfsSession` | provider 定義の Vfs query を実行する。 |
 
 ## Compatibility Contracts
-`IVfsFile`, `IVfsDirectory`, `IVfsSession` は互換合成 contract として残す。
+`IVfsFile` と `IVfsDirectory` は互換合成 contract として残す。
 
 - `IVfsFile` は `IReadableVfsFile` を継承する。
 - `IVfsDirectory` は `INavigableVfsDirectory` を継承し、従来の directory 戻り値型を維持する。
-- `IVfsSession` は readable, writable, deletable, navigable, queryable, async-disposable な session capability を合成する。
+- `IVfsSessionHandle` は `IAsyncDisposable` を継承します。各セッションは対応する能力だけを実装します。
 
 ## Fail-Closed Rule
 呼び出し側は、操作を開始する前に必要な capability interface を確認すること。Capability が存在しない場合、副作用が始まる前に実行を拒否しなければならない。

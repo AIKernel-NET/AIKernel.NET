@@ -1,8 +1,9 @@
 ---
 title: "vfs Interfaces"
 created: 2026-05-03
-updated: 2026-06-04
+updated: 2026-11-29
 published: 2026-05-16
+documentation_target: "0.3.0"
 version: "0.0.4"
 edition: "Draft"
 status: "Refactor"
@@ -44,7 +45,7 @@ Vfs permissions are expressed through capability interfaces rather than late run
 - Vfs interface contracts are owned by the Abstractions assembly; concrete data carriers are defined in `AIKernel.Dtos.Vfs`.
 - `AIKernel.Vfs` is a public namespace, not a separate package/project dependency.
 - Capability availability must be represented by implemented interfaces, not by placeholder methods that throw `NotSupportedException`.
-- `IVfsFile`, `IVfsDirectory`, and `IVfsSession` remain composite compatibility contracts for callers that require the legacy full surface.
+- Sessions implement `IVfsSessionHandle` and expose their supported operations through capability interfaces.
 
 ## Documents
 - [IVfsProvider](../vfs/IVfsProvider.md)

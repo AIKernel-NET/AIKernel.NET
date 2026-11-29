@@ -6,8 +6,8 @@ category: docs
 source: "maintained-guide"
 generated: false
 release: "0.1.4"
-documentation_target: "0.1.4"
-updated: "2026-11-20"
+documentation_target: "0.3.0"
+updated: "2026-11-24"
 ---
 
 # AIKernelを使い始める
@@ -24,6 +24,7 @@ AIKernelでアプリを作るためのガイドです。まず一つのサンプ
 
 | やりたいこと | ガイド |
 | --- | --- |
+| 基盤7パッケージを 0.3.0 に更新する | [0.1.4 から 0.3.0 への移行](overview/upgrade-0-3-0-jp.md) |
 | 0.1.3のアプリを0.1.4で試す | [モデルの選び方と最初の回答の確認](overview/upgrade-0-1-4-jp.md) |
 | 必要なNuGetパッケージを選ぶ | [構成と依存関係](architecture/module-map-jp.md) |
 | モデルや外部サービスを接続する | [Providerを選ぶ](providers/provider-model-jp.md) |
@@ -40,4 +41,4 @@ AIKernelでアプリを作るためのガイドです。まず一つのサンプ
 
 ## このガイドの対象
 
-入門サンプルは0.1.3に固定し、確認したソースと出力を記載しています。既存アプリを更新する方は[0.1.4への移行ガイド](overview/upgrade-0-1-4-jp.md)をご覧ください。
+入門サンプルは0.1.4に固定し、確認したソースと出力を記載しています。既存アプリを更新する方は[0.1.4への移行ガイド](overview/upgrade-0-1-4-jp.md)をご覧ください。

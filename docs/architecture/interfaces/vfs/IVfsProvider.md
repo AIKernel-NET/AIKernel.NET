@@ -2,8 +2,9 @@
 id: ivfsprovider
 title: "IVfsProvider"
 created: 2026-05-03
-updated: 2026-06-04
+updated: 2026-11-29
 published: 2026-05-16
+documentation_target: "0.3.0"
 version: "0.0.4"
 edition: "Draft"
 status: "Refactor"
@@ -30,7 +31,7 @@ Define the provider boundary that opens authenticated Vfs sessions within AIKern
 | --- | --- | --- |
 | `ProviderId` | `string` | Vfs provider identifier. |
 | `Name` | `string` | Vfs provider display name. |
-| `OpenSessionAsync(IVfsCredentials credentials)` | `Task<IVfsSession>` | Open authenticated Vfs session. |
+| `OpenSessionAsync(IVfsCredentials credentials)` | `Task<IVfsSessionHandle>` | Open authenticated Vfs session. |
 | `IsAvailableAsync()` | `Task<bool>` | Check provider availability. |
 | `GetHealthAsync()` | `Task<VfsProviderHealth>` | Return health status for diagnostics. |
 

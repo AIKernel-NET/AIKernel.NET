@@ -12,6 +12,8 @@ updated: "2026-11-23"
 
 # Run your first sample
 
+For the seven frozen foundation packages, see [Moving from 0.1.4 to 0.3.0](../overview/upgrade-0-3-0.md).
+
 Run a small console application to see how AIKernel separates routing, available capabilities, time, and file access. The sample needs no API key, model download, or GPU at runtime.
 
 ## Prerequisites and version

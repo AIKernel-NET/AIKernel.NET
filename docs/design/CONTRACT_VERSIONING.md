@@ -40,6 +40,8 @@ Contracts include:
 During review, set contract/document versions to 0.0.0 to indicate instability and potential breaking changes.
 
 ### 2.2 SemVer handling
+These categories describe contract compatibility. Public NuGet package numbering follows the [development guidelines](../guidelines/AIKERNEL_DEVELOPMENT_GUIDELINES.md).
+
 - **Major**: breaking changes
 - **Minor**: backward-compatible additions
 - **Patch**: bug fixes, comments, docs (no compatibility impact)

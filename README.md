@@ -1,9 +1,9 @@
 ---
-updated: 2026-11-12
+updated: 2026-11-29
 published: 2026-06-16
-version: "0.1.3"
-edition: "Release"
-status: "Release"
+version: "0.3.0"
+edition: "Guide"
+status: "Active"
 issuer: ai-kernel@aikernel.net
 maintainer: "Takuya (AIKernel Project Maintainer)"
 ---
@@ -35,19 +35,21 @@ The [0.1.4 upgrade guide](docs/overview/upgrade-0-1-4.md) covers model selection
 
 ---
 
-## 0.1.3 public Package Line
+## Foundation packages for 0.3.0
+
+Version 0.3.0 of the seven foundation packages is frozen. NuGet.org registration is pending. Configure a local feed containing the frozen nupkg files before updating references. [Moving from 0.1.4 to 0.3.0](docs/overview/upgrade-0-3-0.md)
+
+## Package history (0.1.3)
 
 The 0.0.x design-implementation phase and the 0.1.0 prototype validation
-baseline are complete. The current public package line is 0.1.3.
+baseline are complete. This section describes the 0.1.3 distribution.
 
-The 0.1.3 line publishes the contract packages together with executable Core,
-external Capability modules, WASM runtime packages, tools, and demo/control
-repositories:
+AIKernel is distributed across the following contract, runtime, provider, tool,
+and demo repositories.
 
 - `AIKernel.NET` - MIT contract packages: interfaces, DTOs, and enums.
 - `AIKernel.Core` - Apache-2.0 runtime, monads, DSL, Kernel, Hosting, and
   provider integration.
-- `AIKernel.Cuda13.0` - Apache-2.0 external CUDA Capability package.
 - `AIKernel.Demo` - prototype applications for console, API host, WASM,
   pipeline, PDP, VFS, and replay inspection.
 - `AIKernel.Tools` - external Capability modules and developer tools.
@@ -57,9 +59,13 @@ repositories:
   packages.
 - `AIKernel.Wasm` - browser/WebAssembly runtime and WebGPU provider packages.
 
+For CUDA on Windows x64 and Linux x64, use the CUDA Driver bundled with
+`AIKernel.Kernel` 0.3.0. The NVIDIA driver is its only native runtime prerequisite.
+`AIKernel.Cuda13.0` is the legacy LibTorch reference implementation through 0.1.3.
+Maintenance has ended.
+
 Historical architecture documents may retain their original 0.0.x front matter
-and 0.1.0 prototype notes. User-facing package installation examples should use
-the current 0.1.3 packages.
+and 0.1.0 prototype notes. For current package examples, see the [installation guide](docs/operations/PACKAGE_INSTALLATION_GUIDE.md).
 
 Release notes:
 
@@ -88,15 +94,15 @@ See:
 ## NuGet Packages
 
 AIKernel.NET is composed of multiple independent abstraction layers.  
-Each layer is published as a separate NuGet package.
+For Enums, Dtos, and Abstractions, the version column shows the frozen package to use with the local feed.
 
 | Layer | Package | Version | Link |
 | --- | --- | --- | --- |
-| Core Types | `AIKernel.Enums` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Enums.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Enums/) |
-| Data Models | `AIKernel.Dtos` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Dtos.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Dtos/) |
+| Core Types | `AIKernel.Enums` | 0.3.0 | [Moving from 0.1.4 to 0.3.0](docs/overview/upgrade-0-3-0.md) |
+| Data Models | `AIKernel.Dtos` | 0.3.0 | [Moving from 0.1.4 to 0.3.0](docs/overview/upgrade-0-3-0.md) |
 | Contracts | `AIKernel.Contracts` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Contracts.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Contracts/) |
 | Image contracts | `AIKernel.Contracts.Images` | 0.1.4 | [Interface guide](src/AIKernel.Contracts.Images/README.md) |
-| Abstractions | `AIKernel.Abstractions` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Abstractions.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Abstractions/) |
+| Abstractions | `AIKernel.Abstractions` | 0.3.0 | [Moving from 0.1.4 to 0.3.0](docs/overview/upgrade-0-3-0.md) |
 
 As of `v0.0.4`, Vfs interface contracts are published through `AIKernel.Abstractions`.
 The public namespace remains `AIKernel.Vfs`, but the separate `AIKernel.Vfs` compatibility package/project has been removed.

@@ -1,9 +1,9 @@
 ---
-updated: 2026-11-12
+updated: 2026-11-29
 published: 2026-06-16
-version: "0.1.3"
-edition: "Release"
-status: "Released"
+version: "0.3.0"
+edition: "Guide"
+status: "Active"
 issuer: ai-kernel@aikernel.net
 maintainer: "拓也（AIKernel プロジェクト メンテナー）"
 ---
@@ -37,18 +37,21 @@ AIKernelは、AIアプリの実行条件、外部機能との接続、処理の�
 
 ---
 
-## 0.1.3 公開パッケージライン
+## 0.3.0 対応パッケージ
+
+基盤7パッケージの 0.3.0 は凍結済みで、NuGet.org への登録は準備中です。凍結済みの nupkg をローカルフィードに設定してから参照を更新してください。 [0.1.4 から 0.3.0 への移行](docs/overview/upgrade-0-3-0-jp.md)
+
+## 0.1.3 の配布履歴
 
 0.0.x の design / implementation phase と 0.1.0 prototype validation baseline は完了しました。
-現在の public package line は 0.1.3 です。
+以下は 0.1.3 当時の配布構成です。
 
 0.1.3 では、契約 package に加えて、実行可能な Core、外部 Capability module、
 WASM runtime package、Tools、Demo / Control repository を公開 package family として
 扱います。
 
 過去の architecture document には元の 0.0.x / 0.1.0 front matter や prototype note が
-残る場合があります。利用者向けの package installation example は、現行の 0.1.3
-package を使用してください。
+残る場合があります。現在の導入例は[パッケージ導入ガイド](docs/operations/PACKAGE_INSTALLATION_GUIDE-jp.md)を参照してください。
 
 ---
 
@@ -70,14 +73,14 @@ Python / PyPI package は、明示的に予定された場合を除き、この�
 ## NuGet パッケージ一覧
 
 AIKernel.NET は複数の独立した抽象レイヤーで構成されています。  
-各レイヤーは個別の NuGet パッケージとして公開されています。
+Enums・Dtos・Abstractions のバージョン欄には、ローカルフィードで使用する凍結版を示します。
 
 | レイヤー | パッケージ | バージョン | リンク |
 | --- | --- | --- | --- |
-| コア型定義 | `AIKernel.Enums` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Enums.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Enums/) |
-| データモデル | `AIKernel.Dtos` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Dtos.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Dtos/) |
+| コア型定義 | `AIKernel.Enums` | 0.3.0 | [0.1.4 から 0.3.0 への移行](docs/overview/upgrade-0-3-0-jp.md) |
+| データモデル | `AIKernel.Dtos` | 0.3.0 | [0.1.4 から 0.3.0 への移行](docs/overview/upgrade-0-3-0-jp.md) |
 | 契約 | `AIKernel.Contracts` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Contracts.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Contracts/) |
-| 抽象レイヤー | `AIKernel.Abstractions` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Abstractions.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Abstractions/) |
+| 抽象レイヤー | `AIKernel.Abstractions` | 0.3.0 | [0.1.4 から 0.3.0 への移行](docs/overview/upgrade-0-3-0-jp.md) |
 
 `v0.0.4` 以降、Vfs interface contract は `AIKernel.Abstractions` から公開されます。
 公開 namespace は `AIKernel.Vfs` のまま維持しますが、個別の `AIKernel.Vfs` 互換 package/project は削除されました。

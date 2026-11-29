@@ -41,7 +41,10 @@
       <summary>Represents the IVfsQueryResult public reference surface for AIKernel package consumers.</summary>
     </member>
     <member name="T:AIKernel.Vfs.IVfsSession">
-      <summary>Represents the IVfsSession public reference surface for AIKernel package consumers.</summary>
+      <summary>Session type in 0.1.4. In 0.3.0, receive an IVfsSessionHandle and check the capability required for the operation.</summary>
+    </member>
+    <member name="T:AIKernel.Vfs.IVfsSessionHandle">
+      <summary>The 0.3.0 session handle exposes SessionId and implements IAsyncDisposable.</summary>
     </member>
     <member name="T:AIKernel.Vfs.IWritableVfsFile">
       <summary>Represents the IWritableVfsFile public reference surface for AIKernel package consumers.</summary>

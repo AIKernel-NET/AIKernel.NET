@@ -1,8 +1,9 @@
 ---
 title: "vfs Interfaces"
 created: 2026-05-03
-updated: 2026-06-04
+updated: 2026-11-29
 published: 2026-05-16
+documentation_target: "0.3.0"
 version: "0.0.4"
 edition: "Draft"
 status: "Refactor"
@@ -44,7 +45,7 @@ Vfs の権限は、実行時に遅延失敗させるメソッドではなく、�
 - Vfs interface contract は Abstractions assembly が所有し、具象データキャリアは `AIKernel.Dtos.Vfs` に定義する。
 - `AIKernel.Vfs` は公開 namespace であり、個別 package/project dependency ではない。
 - Capability の有無は、`NotSupportedException` を投げる placeholder method ではなく、実装 interface によって表現する。
-- `IVfsFile`, `IVfsDirectory`, `IVfsSession` は、従来の全体 surface を必要とする呼び出し元のための互換合成 contract として残す。
+- セッションは `IVfsSessionHandle` を実装し、操作ごとの能力を公開します。
 
 ## ドキュメント一覧
 - [IVfsProvider](../vfs/IVfsProvider-jp.md)

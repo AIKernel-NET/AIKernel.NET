@@ -1,9 +1,9 @@
 ---
 title: "AIKernel Package Installation Guide"
-description: "Install AIKernel 0.1.4 from NuGet or PyPI, check the resolved version, and choose packages for runtime, hosting, or HTTP and MCP."
-updated: 2026-11-23
+description: "Restore the seven frozen 0.3.0 packages from a local feed and look up the versions of other Providers and Python packages."
+updated: 2026-11-29
 published: 2026-06-16
-version: "0.1.4"
+version: "0.3.0"
 status: "Active"
 issuer: ai-kernel@aikernel.net
 maintainer: "Takuya (AIKernel Project Maintainer)"
@@ -11,25 +11,55 @@ maintainer: "Takuya (AIKernel Project Maintainer)"
 
 # AIKernel Package Installation Guide
 
-This guide uses the published 0.1.4 packages. If you are starting from an empty folder, the [Quick Start](../overview/quick-start.md) gives you a project to run and the output to check. If you already use 0.1.3, start with the [0.1.4 migration guide](../overview/upgrade-0-1-4.md).
+The seven packages below were verified together at 0.3.0. Registration on NuGet.org is pending. See the [migration notes from 0.1.4](../overview/upgrade-0-3-0.md) for the VFS and evaluation API changes.
+
+| Package | Target version | Purpose |
+| --- | --- | --- |
+| `AIKernel.Enums` | 0.3.0 | Shared enums |
+| `AIKernel.Dtos` | 0.3.0 | Data transfer objects |
+| `AIKernel.Abstractions` | 0.3.0 | Interfaces and VFS contracts |
+| `AIKernel.Common` | 0.3.0 | Common types, including results |
+| `AIKernel.Core` | 0.3.0 | Runtime |
+| `AIKernel.Kernel` | 0.3.0 | Kernel and inference APIs |
+| `AIKernel.Providers.LocalLlm` | 0.3.0 | Local inference Provider |
 
 ## NuGet Packages
 
-From the directory containing your .NET project, check that .NET 10 is available and add the runtime package.
+Add the directory containing the seven frozen nupkg files to your solution’s `NuGet.Config` as a package source. Keep a source for third-party dependencies. If you use Package Source Mapping, map the seven package IDs to the local source. From the directory containing your .NET 10 project, run the following commands.
 
 ```console
 dotnet --list-sdks
-dotnet add package AIKernel.Core --version 0.1.4
+dotnet add package AIKernel.Core --version 0.3.0
 dotnet list package --include-transitive
 ```
 
-Check that `AIKernel.Core` resolves to 0.1.4. If your solution uses Central Package Management, check the corresponding `PackageVersion` in `Directory.Packages.props`. If restore fails, check which feed serves `AIKernel.*` and run `dotnet nuget list source` before changing versions.
+Check that `AIKernel.Core` resolves to 0.3.0. If your solution uses Central Package Management, check the corresponding `PackageVersion` in `Directory.Packages.props`. If restore fails, check which feed serves `AIKernel.*` and run `dotnet nuget list source` before changing versions.
 
 | What you want to build | Add |
 | --- | --- |
-| A console sample using the runtime | [AIKernel.Core 0.1.4](https://www.nuget.org/packages/AIKernel.Core/0.1.4) |
+| A console sample using the runtime | `AIKernel.Core` 0.3.0 (local feed) |
 | An application using .NET Generic Host | [AIKernel.Hosting 0.1.4](https://www.nuget.org/packages/AIKernel.Hosting/0.1.4) |
 | One application service exposed over HTTP and MCP | [AIKernel.Providers.Distributed 0.1.4](https://www.nuget.org/packages/AIKernel.Providers.Distributed/0.1.4) with Hosting |
+
+## Provider versions by task
+
+Configure any model or native runtime required by the Provider in your host. NuGet normally restores the shared contracts as dependencies. Check each Provider's NuGet dependencies if your project pins a contract directly in `Directory.Packages.props`.
+
+| Task | NuGet package | Task-specific shared contract |
+| --- | --- | --- |
+| Local chat generation | `AIKernel.Providers.LocalLlm` 0.3.0 (local feed) | — |
+| Text embeddings | [AIKernel.Providers.Embedding 0.1.4](https://www.nuget.org/packages/AIKernel.Providers.Embedding/0.1.4) | [AIKernel.Contracts.Embedding 0.1.4](https://www.nuget.org/packages/AIKernel.Contracts.Embedding/0.1.4) |
+| Rerank search results | [AIKernel.Providers.Reranker 0.1.4](https://www.nuget.org/packages/AIKernel.Providers.Reranker/0.1.4) | [AIKernel.Contracts.Reranking 0.1.4](https://www.nuget.org/packages/AIKernel.Contracts.Reranking/0.1.4) |
+| Transcribe WAV audio | [AIKernel.Providers.Stt 0.1.4](https://www.nuget.org/packages/AIKernel.Providers.Stt/0.1.4) | [AIKernel.Contracts.SpeechRecognition 0.1.4](https://www.nuget.org/packages/AIKernel.Contracts.SpeechRecognition/0.1.4) |
+| Synthesize speech | [AIKernel.Providers.Tts 0.1.4](https://www.nuget.org/packages/AIKernel.Providers.Tts/0.1.4) | — |
+| Retrieve documents with citations | [AIKernel.Providers.DocumentSearch 0.1.4](https://www.nuget.org/packages/AIKernel.Providers.DocumentSearch/0.1.4) | — |
+| Stylize images and remove backgrounds | [AIKernel.Providers.Image 0.3.0](https://www.nuget.org/packages/AIKernel.Providers.Image/0.3.0) | [AIKernel.Contracts.Images 0.3.0](https://www.nuget.org/packages/AIKernel.Contracts.Images/0.3.0) |
+| Edit images with FLUX.2 klein 4B | [AIKernel.Providers.Flux 0.1.5](https://www.nuget.org/packages/AIKernel.Providers.Flux/0.1.5) | [AIKernel.Contracts.Images 0.1.5](https://www.nuget.org/packages/AIKernel.Contracts.Images/0.1.5) |
+| Run FLUX.2 klein 4B with CUDA | [AIKernel.Providers.Flux.Cuda 0.1.5](https://www.nuget.org/packages/AIKernel.Providers.Flux.Cuda/0.1.5) | [AIKernel.Contracts.Images 0.1.5](https://www.nuget.org/packages/AIKernel.Contracts.Images/0.1.5) |
+| Connect a Cosmos runtime | [AIKernel.Providers.Cosmos 0.1.4](https://www.nuget.org/packages/AIKernel.Providers.Cosmos/0.1.4) | — |
+| Select a Provider placement target | [AIKernel.Providers.ProviderPlacement 0.1.4](https://www.nuget.org/packages/AIKernel.Providers.ProviderPlacement/0.1.4) | [AIKernel.Contracts.ProviderPlacement 0.1.4](https://www.nuget.org/packages/AIKernel.Contracts.ProviderPlacement/0.1.4) |
+
+A Provider's initial release uses the SDK version `0.1.4`. Module-only updates increment the fourth component, for example `0.1.4.1` and `0.1.4.2`. Some image and WebGPU packages were published under other versions, which are shown in the tables.
 
 For other providers and dependencies, see the [module map](../architecture/module-map.md) or the [published NuGet packages](https://www.nuget.org/profiles/AIKernel-NET).
 
@@ -49,6 +79,16 @@ dotnet add package AIKernel.Wasm.WebGpuComputeProvider --version 0.1.5
 
 Dawn was verified on Linux with Ubuntu 24.04 and a Vulkan driver. Serve the browser assets from localhost or HTTPS and use a dedicated worker. The [browser and WebGPU guide](../wasm/runtime.md) shows the prerequisites and how to verify execution.
 
+## Use CUDA
+
+For CUDA on Windows x64 and Linux x64, use the CUDA Driver bundled with `AIKernel.Kernel` 0.3.0. Its only native runtime prerequisite is the NVIDIA driver.
+
+```bash
+dotnet add package AIKernel.Kernel --version 0.3.0
+```
+
+`AIKernel.Cuda13.0` is the legacy LibTorch reference implementation through 0.1.3. Maintenance has ended.
+
 ## PyPI Packages
 
 Use a virtual environment and run these commands with its Python interpreter.
@@ -64,8 +104,8 @@ Check that `Version: 0.1.4` appears. The [aikernel-net project on PyPI](https://
 
 | Version | When to consult it |
 | --- | --- |
-| 0.1.4 | Current installation steps, including HTTP and MCP hosting and the standard CPU inference path. |
-| 0.1.3 | Migration and legacy LibTorch/CUDA configurations. Use the [migration guide](../overview/upgrade-0-1-4.md) to test the newer CUDA Driver path separately. |
+| 0.1.4 | Reproduce a 0.1.4 installation, including HTTP and MCP hosting and the standard CPU inference path. |
+| 0.1.3 | Earlier configurations. See the [0.1.4 migration guide](../overview/upgrade-0-1-4.md). |
 | 0.1.2 and earlier | Historical documentation for reproducing earlier deployments. |
 
 When upgrading, update your directly referenced AIKernel packages together and check the versions of the resolved dependencies. For repository integration tests with local build packages, use a separate feed and a fresh package cache so that the packages under test are identifiable.

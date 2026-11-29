@@ -135,7 +135,7 @@ CI は build と test を実行し、ベースライン品質を確認します�
 ---
 
 ## Release process
-- パッケージは semantic versioning に従ってください。
+- NuGet の公開版は[バージョニング規則](guidelines/AIKERNEL_DEVELOPMENT_GUIDELINES-jp.md)に従ってください。
 - 破壊的変更と移行手順を文書化してください。
 - 可能な限り互換性を維持してください。
 
