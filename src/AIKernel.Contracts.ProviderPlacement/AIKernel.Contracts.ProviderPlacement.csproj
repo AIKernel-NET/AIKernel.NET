@@ -12,7 +12,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>aikernel-logo128x128.png</PackageIcon>
     <Description>AIKernel v1 provider placement descriptors, scoring, and worker pull contracts.</Description>
-    <PackageReleaseNotes>Updates placement contracts to AIKernel 0.3.0, including chat generation and Vulkan targets.</PackageReleaseNotes>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Updates placement contracts to AIKernel 0.3.0, including chat generation and Vulkan targets.</PackageReleaseNotes>
     <PackageTags>aikernel;contracts;provider;placement</PackageTags>
   </PropertyGroup>
   <ItemGroup>
