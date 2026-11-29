@@ -10,7 +10,7 @@
     <Version>$(PackageVersion)</Version>
     <FileVersion>0.3.0.0</FileVersion>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
-    <PackageReleaseNotes>Targets the AIKernel 0.3.0 shared DTO and enum packages for orchestration and context projection.</PackageReleaseNotes>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Targets the AIKernel 0.3.0 shared DTO and enum packages for orchestration and context projection.</PackageReleaseNotes>
 
     <!-- Description: English then Japanese -->
     <Description>
