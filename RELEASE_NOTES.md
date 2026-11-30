@@ -2,6 +2,14 @@
 
 [日本語](RELEASE_NOTES-ja.md)
 
+## 0.3.1
+
+AIKernel.Contracts.Images 0.3.1 was finalized before the 0.3.0 integration wave and is the image contract used by the 0.3.1 image providers.
+
+## 0.3.0
+
+The shared .NET 10 contracts cover VFS session capabilities, provider placement, embeddings, reranking, and speech recognition.
+
 ## 0.1.4 (release candidate in development)
 
 Applications can expose one service over HTTP and MCP through new endpoint, tool, authentication, connection profile and heartbeat contracts. Register the optional `AIKernel.Providers.Distributed` package to host the transports.
