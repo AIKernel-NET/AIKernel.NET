@@ -2,6 +2,14 @@
 
 [English](RELEASE_NOTES.md)
 
+## 0.3.1
+
+AIKernel.Contracts.Images 0.3.1 は 0.3.0 の統合作業に先立って確定した画像編集用の共有契約です。0.3.1 の画像系Providerが参照します。
+
+## 0.3.0
+
+.NET 10 向けの共有契約には、VFSのセッション能力、Provider配置、埋め込み、再ランキング、音声文字起こしが含まれます。
+
 ## 0.1.4（公開準備中）
 
 HTTP API と MCP ツールから同じ業務処理を呼ぶアプリ向けに、エンドポイント、ツール、認証、接続先管理と生存確認の契約を追加しました。Kestrel と MCP の実装は任意パッケージ `AIKernel.Providers.Distributed` から登録できます。
