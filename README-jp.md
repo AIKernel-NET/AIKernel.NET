@@ -1,7 +1,7 @@
 ---
-updated: 2026-11-12
+updated: 2026-12-03
 published: 2026-06-16
-version: "0.1.3"
+version: "0.3.1"
 edition: "Release"
 status: "Released"
 issuer: ai-kernel@aikernel.net
@@ -9,6 +9,8 @@ maintainer: "拓也（AIKernel プロジェクト メンテナー）"
 ---
 
 # AIKernel.NET
+
+AIKernel.NET はSDKの共有契約を管理します。NuGet の現行系列は `0.3.x` です。基盤契約は `0.3.0.1`、画像契約は `0.3.1` です。
 
 ![AIKernel.NET Logo](docs/assets/aikernel-logo.png)
 
@@ -37,22 +39,13 @@ AIKernelは、AIアプリの実行条件、外部機能との接続、処理の�
 
 ---
 
-## 0.1.3 公開パッケージライン
+## 現行の公開パッケージ
 
-0.0.x の design / implementation phase と 0.1.0 prototype validation baseline は完了しました。
-現在の public package line は 0.1.3 です。
-
-0.1.3 では、契約 package に加えて、実行可能な Core、外部 Capability module、
-WASM runtime package、Tools、Demo / Control repository を公開 package family として
-扱います。
-
-過去の architecture document には元の 0.0.x / 0.1.0 front matter や prototype note が
-残る場合があります。利用者向けの package installation example は、現行の 0.1.3
-package を使用してください。
+[NuGetの現行パッケージ](https://www.nuget.org/profiles/AIKernel-NET)と [PyPIのPythonバインディング](https://pypi.org/project/aikernel-net/0.3.0.1/) を参照してください。
 
 ---
 
-## 0.1.3 リポジトリ横断整合
+## 0.1.3のリポジトリ横断整合（履歴）
 
 0.1.3 系では、Core、Providers、Cuda13.0、Control、Tools、Wasm、Demo、Doom を
 同じローカル NuGet 開発パッケージ family として扱います。

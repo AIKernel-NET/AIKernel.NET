@@ -1,7 +1,7 @@
 ---
-updated: 2026-11-12
+updated: 2026-12-03
 published: 2026-06-16
-version: "0.1.3"
+version: "0.3.1"
 edition: "Release"
 status: "Release"
 issuer: ai-kernel@aikernel.net
@@ -9,6 +9,8 @@ maintainer: "Takuya (AIKernel Project Maintainer)"
 ---
 
 # AIKernel.NET
+
+AIKernel.NET owns the SDK’s shared contracts. The current NuGet series is `0.3.x`. The foundational contracts are `0.3.0.1`, and the image contracts are `0.3.1`.
 
 ![AIKernel.NET Logo](docs/assets/aikernel-logo.png)
 
@@ -35,10 +37,9 @@ The [0.1.4 upgrade guide](docs/overview/upgrade-0-1-4.md) covers model selection
 
 ---
 
-## 0.1.3 public Package Line
+## Current packages
 
-The 0.0.x design-implementation phase and the 0.1.0 prototype validation
-baseline are complete. The current public package line is 0.1.3.
+See [NuGet](https://www.nuget.org/profiles/AIKernel-NET) and [PyPI](https://pypi.org/project/aikernel-net/0.3.0.1/) for current packages.
 
 AIKernel is distributed across the following contract, runtime, provider, tool,
 and demo repositories.
@@ -56,13 +57,12 @@ and demo repositories.
 - `AIKernel.Wasm` - browser/WebAssembly runtime and WebGPU provider packages.
 
 For CUDA on Windows x64 and Linux x64, use the CUDA Driver bundled with
-`AIKernel.Kernel` 0.1.4. The NVIDIA driver is its only native runtime prerequisite.
+`AIKernel.Kernel` 0.3.0.1. The NVIDIA driver is its only native runtime prerequisite.
 `AIKernel.Cuda13.0` is the legacy LibTorch reference implementation through 0.1.3.
 Maintenance has ended.
 
 Historical architecture documents may retain their original 0.0.x front matter
-and 0.1.0 prototype notes. User-facing package installation examples should use
-the current 0.1.3 packages.
+and 0.1.0 prototype notes. Use the versions shown in the current package listing for new installations.
 
 Release notes:
 
