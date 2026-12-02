@@ -7,7 +7,7 @@ The `src` tree contains the canonical specification projects that define interfa
 
 ## Current Package Baseline
 
-As of v0.1.3:
+In the published .NET 10 AIKernel 0.3.x series:
 
 - `AIKernel.Abstractions` and `AIKernel.Contracts` export interfaces only.
 - DTOs are owned by `AIKernel.Dtos`.
@@ -15,12 +15,9 @@ As of v0.1.3:
 - `AIKernel.Vfs` remains a public namespace inside `AIKernel.Abstractions`; there is no separate `AIKernel.Vfs` package/project.
 - Legacy ambiguous ChatChain names such as `IResult` and `ISemanticHasher` are not exported from the ChatChain namespace. Use `IChatTurnVerificationResult` and `IChatTurnSemanticHasher`.
 
-Keep all AIKernel.NET packages on the same version line. Do not mix `AIKernel.Abstractions` v0.1.3 with older `AIKernel.Dtos` or `AIKernel.Enums` packages.
+Use the exact dependency versions of the package being installed. The shared `AIKernel.Abstractions`, `AIKernel.Dtos`, and `AIKernel.Enums` packages shipped with base version 0.3.0. Existing assembly versions are preserved.
 
-For application authors, the safe installation rule is simple: install
-`AIKernel.Abstractions`, `AIKernel.Contracts`, `AIKernel.Dtos`, and
-`AIKernel.Enums` from the same public release family before adding Core,
-Providers, Tools, Wasm, or Demo packages.
+Install the package that owns the public types or behavior you use. NuGet restores its dependencies. See the [package installation guide](../docs/operations/PACKAGE_INSTALLATION_GUIDE.md) for the published versions.
 
 ---
 
