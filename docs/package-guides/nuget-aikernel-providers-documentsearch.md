@@ -19,7 +19,7 @@ Configure a local Markdown or text collection and its publication scope. Choose 
 
 ## What to try and what to check
 
-Search for a known sentence and match the returned excerpt to its source file. The example below searches the configured directory by keyword. For E5 indexing and retrieval, follow the knowledge database guide above.
+Search for a known sentence and match the returned excerpt to its source file. The example below searches the configured directory by keyword. The knowledge database guide above builds the E5 collection from the DocumentSearch dev source.
 
 ## Install this release
 

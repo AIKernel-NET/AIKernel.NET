@@ -28,6 +28,8 @@ py -3.12 -m venv .venv
 
 On Linux or macOS use `python3.12 -m venv .venv` and `.venv/bin/python`. The importer checks the tensor-to-shard mapping and records the source hashes, converter revision and converted checkpoint hash in `profile.json`. Keep it beside `weights.gguf`. Allow room for the source, conversion scratch and output. During inference the Kernel pages encoded weights from SSD to host RAM. The example requests a 7,000,000,000-byte process resident-memory budget and a 2,000,000,000-byte weight cache.
 
+Set `AIKERNEL_RAM_BYTES` and `AIKERNEL_WEIGHT_CACHE_BYTES` to positive integer byte counts to change the resident limit and weight cache. Dense models reread layers evicted between tokens, so a small cache can substantially increase run time.
+
 ### Define the matrices
 
 A profile maps each source tensor to an input role of the architecture. Inspect the proposed bindings before converting the weights.
@@ -36,7 +38,7 @@ A profile maps each source tensor to an input role of the architecture. Inspect 
 .venv/Scripts/python AIKernel.Core/tools/local-llm/register_snapshot.py models/gpt-oss-20b matrices.json --describe
 ```
 
-Each key is an original tensor name. Its value records the architecture input name (`role`), source dimensions in axis order (`shape`) and storage type (`dtype`). Standard names work with the generated bindings. If a compatible model uses different names, edit the roles and pass `--definition matrices.json` to the import command. Editing a shape does not transpose or reshape the source bytes. Missing tensors, duplicate roles and inconsistent shapes or types stop registration. A different computation graph requires a compatible `IModelRegistration` implementing its operations and tokenizer.
+Each key is an original tensor name. Its value records the architecture input name (`role`), source dimensions in axis order (`shape`) and storage type (`dtype`). Standard names work with the generated bindings. If a compatible model uses different names, edit the roles and pass `--definition matrices.json` to the import command. The declared dimensions must match the physical source tensor. Missing tensors, duplicate roles and inconsistent shapes or types stop registration. A different computation graph requires a compatible `IModelRegistration` implementing its operations and tokenizer.
 
 The tensor key joins a logical definition (role, shape and type) to a separate location table (shard, absolute file offset and byte length). Re-sharding changes the table while preserving the definition. The Kernel assigns resident addresses when it pages weights into memory.
 
@@ -50,7 +52,9 @@ The tensor key joins a logical definition (role, shape and type) to a separate l
 
 Use the same command with the corresponding input directory, output directory, ID and revision. For Gemma 4, use a dedicated converter environment and run `python -m pip install transformers==5.5.0` after installing the converter requirements. Version 4.57.6 raised `'list' object has no attribute 'keys'` when loading the official tokenizer's additional tokens. The import records all source weights and the guide runs the text graph. For example, GPT-OSS `model.layers.0.self_attn.q_proj.weight` is a `BF16` matrix of shape `[4096, 2880]`. Expert layers have additional roles and axes.
 
-During import, the tool checks the source shard locations and passes the selected role names to the converter. At runtime the Kernel checks the converted file digest and validates its graph tensors. The recorded roles and locations describe the original source layout. Keep the receipt and weights under operator control, and reimport from the source definition when changing a binding.
+During import, the tool checks the source shard locations and passes the selected role names to the converter. At runtime Hosting.DenseModels checks the converted file digest and Kernel validates the tensors for the selected graph. The recorded roles and locations describe the original source layout. Keep the receipt and weights under operator control, and reimport from the source definition when changing a binding.
+
+Register a custom graph under its architecture name and pass the dictionary to `DenseModelCatalog.Open(configuration, architectures, cancellationToken)`.
 
 ## 2. Register sources and build the collection
 
@@ -61,7 +65,7 @@ Put `onnx/model.onnx` and `onnx/tokenizer.json` from the pinned E5 revision in `
 ```csharp
 var model = new VectorModel("intfloat/multilingual-e5-small",
     "614241f622f53c4eeff9890bdc4f31cfecc418b3", 384);
-var recipe = new VectorBuildRecipe(model, "one UTF-8 passage per source; normalized E5",
+var recipe = new VectorBuildRecipe(model, "One UTF-8 JSON value per chunk; passage/query prefixes; L2 normalization; FP32 ONNX; CPU threads=2; exact cosine; ordinal ID ties.",
     corpus.Select(p => VectorSource.FromText(p.Key, p.Value)).ToArray());
 await LocalVectorCollection.BuildAsync(index, recipe, model, Read, Passage);
 ```

@@ -62,12 +62,14 @@ await using (var ranker = new LocalRerankerProvider(new LocalRerankerSettings { 
 if (args.Length == 7)
 {
     string profile = Path.GetFullPath(args[4]);
+    long resident = BudgetBytes("AIKERNEL_RAM_BYTES", 7_000_000_000);
+    long weightCache = BudgetBytes("AIKERNEL_WEIGHT_CACHE_BYTES", 2_000_000_000);
     using var catalog = DenseModelCatalog.Open(new DenseModelConfiguration {
         ModelRoot = Path.GetDirectoryName(profile)!, SwapDirectory = Path.Combine(Path.GetFullPath(args[2]), "pages"),
-        Budget = new ModelTierBudget { SsdBytes = 32L << 30, RamBytes = 7_000_000_000, VramBytes = 0, NpuBytes = 0 },
+        Budget = new ModelTierBudget { SsdBytes = 32L << 30, RamBytes = resident, VramBytes = 0, NpuBytes = 0 },
         Models = [new DenseModelSource {
             ModelId = args[5], SnapshotRevision = args[6], RegistrationFile = profile, DownloadDirectory = ".",
-            ModelFile = "weights.gguf", WeightCacheBytes = 2_000_000_000, RuntimeReserveBytes = 1_000_000_000,
+            ModelFile = "weights.gguf", WeightCacheBytes = weightCache, RuntimeReserveBytes = 1_000_000_000,
             VramBytes = 0, CpuThreads = 4, ContextTokens = 256, MaxOutputTokens = 48
         }]
     });
@@ -80,3 +82,12 @@ if (args.Length == 7)
 
 static T Load<T>(string file) => JsonSerializer.Deserialize<T>(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, file)))
     ?? throw new InvalidDataException($"Expected data in {file}. Restore the sample corpus and recipe.");
+
+static long BudgetBytes(string variable, long defaultValue)
+{
+    string? setting = Environment.GetEnvironmentVariable(variable);
+    if (string.IsNullOrEmpty(setting)) return defaultValue;
+    if (long.TryParse(setting, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture,
+        out long bytes) && bytes > 0) return bytes;
+    throw new ArgumentException($"{variable} must be a positive integer number of bytes.");
+}

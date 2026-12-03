@@ -30,6 +30,8 @@ Linux・macOS で仮想環境を作るには `python3.12 -m venv .venv` を実�
 
 登録ツールがテンソルとシャードの対応を照合し、入力ファイルのSHA-256、変換器の版、生成した重みのSHA-256を `profile.json` に記録します。実行には同じフォルダーの `weights.gguf` を使います。変換には元データ・一時ファイル・出力を同時に置ける空き容量が必要です。推論は重みをSSDからCPUのRAMキャッシュへ読み込みます。サンプルのプロセス常駐量の設定は70億バイト、重みキャッシュは20億バイトです。
 
+常駐予算と重みキャッシュはそれぞれ環境変数 `AIKERNEL_RAM_BYTES`、`AIKERNEL_WEIGHT_CACHE_BYTES` でバイト単位の正の整数に変更できます。大きな全結合モデルはキャッシュから追い出された層をトークンごとに読み直すため、小さな予算では実行時間が長くなります。
+
 ### 行列の定義を編集する
 
 プロファイルには、元の各テンソルをどのアーキテクチャの役割に接続するかを記録します。次のコマンドで重みを変換する前に定義を出力できます。
@@ -38,7 +40,7 @@ Linux・macOS で仮想環境を作るには `python3.12 -m venv .venv` を実�
 .venv/Scripts/python AIKernel.Core/tools/local-llm/register_snapshot.py models/gpt-oss-20b matrices.json --describe
 ```
 
-各キーは元のテンソル名で、値に `role`（変換器がそのアーキテクチャで使うテンソル名）、`shape`（元の軸順と次元）、`dtype`（格納型）があります。標準名なら自動定義をそのまま使えます。互換モデルで名前だけが異なる場合は `role` を修正し、登録コマンドに `--definition matrices.json` を追加します。形状変更は重みの転置や変換を意味しません。形状・型・網羅性が実体と異なる場合や役割が重複する場合は登録で拒否します。演算グラフ自体が異なるモデルには、その演算とトークナイザーを実装する互換の `IModelRegistration` が必要です。
+各キーは元のテンソル名で、値に `role`（変換器がそのアーキテクチャで使うテンソル名）、`shape`（元の軸順と次元）、`dtype`（格納型）があります。標準名なら自動定義をそのまま使えます。互換モデルで名前だけが異なる場合は `role` を修正し、登録コマンドに `--definition matrices.json` を追加します。定義に書く形状は元テンソルの形状と一致する必要があります。形状・型・網羅性が実体と異なる場合や役割が重複する場合は登録で拒否します。演算グラフ自体が異なるモデルには、その演算とトークナイザーを実装する互換の `IModelRegistration` が必要です。
 
 同じテンソルキーが、論理定義（役割・形状・型）と配置表（シャード名、ファイル先頭からのバイト位置、長さ）を結びます。シャードを組み直すと配置表は変わりますが、論理定義は再利用できます。推論時の常駐アドレスはKernelがページの読み込み時に解決します。
 
@@ -52,7 +54,9 @@ Linux・macOS で仮想環境を作るには `python3.12 -m venv .venv` を実�
 
 モデルを替える場合は、入力フォルダー、出力フォルダー、ID、版を表の組に合わせて変更します。Gemma 4のテキスト経路には、変換器の依存関係を導入した専用仮想環境で追加して `python -m pip install transformers==5.5.0` を実行します。4.57.6では公式トークナイザーの追加トークン設定を読む際に `'list' object has no attribute 'keys'` が発生しました。各プロファイルには元のマルチモーダル重みも記録しますが、ガイドが呼ぶのはテキスト生成です。例えばGPT-OSSの `model.layers.0.self_attn.q_proj.weight` は `BF16` の `[4096, 2880]` です。expertを持つ層には、これとは別の役割と軸があります。
 
-登録時にツールが元のシャードと配置表を照合し、指定した役割名を変換器に渡します。推論時のKernelは変換済みファイルのSHA-256と演算グラフのテンソルを検査します。役割・配置表は元データへ遡るための記録です。登録後はプロファイルと重みを同じ管理者のもとに置き、対応を変更するときは元の定義から再登録します。
+登録時にツールが元のシャードと配置表を照合し、指定した役割名を変換器に渡します。推論時はHosting.DenseModelsが変換済みファイルのSHA-256を照合し、Kernelが演算グラフのテンソルを検査します。役割・配置表は元データへ遡るための記録です。登録後はプロファイルと重みを同じ管理者のもとに置き、対応を変更するときは元の定義から再登録します。
+
+カスタムグラフはアーキテクチャ名をキーとする辞書に登録し、`DenseModelCatalog.Open(configuration, architectures, cancellationToken)` に渡します。
 
 ## 2. 資料と埋め込みモデルを登録し、コレクションを作る
 
@@ -63,7 +67,7 @@ E5は `intfloat/multilingual-e5-small` の版 `614241f622f53c4eeff9890bdc4f31cfe
 ```csharp
 var model = new VectorModel("intfloat/multilingual-e5-small",
     "614241f622f53c4eeff9890bdc4f31cfecc418b3", 384);
-var recipe = new VectorBuildRecipe(model, "one UTF-8 passage per source; normalized E5",
+var recipe = new VectorBuildRecipe(model, "One UTF-8 JSON value per chunk; passage/query prefixes; L2 normalization; FP32 ONNX; CPU threads=2; exact cosine; ordinal ID ties.",
     corpus.Select(p => VectorSource.FromText(p.Key, p.Value)).ToArray());
 await LocalVectorCollection.BuildAsync(index, recipe, model, Read, Passage);
 ```
