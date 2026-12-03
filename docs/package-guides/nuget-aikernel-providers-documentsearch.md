@@ -19,7 +19,7 @@ Configure a local Markdown or text collection and its publication scope. Choose 
 
 ## What to try and what to check
 
-Search for a known sentence and match the returned excerpt to its source file. Include a document outside the selected publication scope and verify which documents appear for that request.
+Search for a known sentence and match the returned excerpt to its source file. The example below searches the configured directory by keyword. For E5 indexing and retrieval, follow the knowledge database guide above.
 
 ## Install this release
 
@@ -65,4 +65,4 @@ policy.md#L1  Backup retention is 30 days.
 - [AIKernel.Providers.Embedding](nuget-aikernel-providers-embedding.md)
 - [AIKernel.Providers.Reranker](nuget-aikernel-providers-reranker.md)
 
-[Package use cases](index.md)
+[Package use cases](https://aikernel.net/docs/package-guides/)

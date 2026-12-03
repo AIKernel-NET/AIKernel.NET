@@ -50,6 +50,8 @@ The tensor key joins a logical definition (role, shape and type) to a separate l
 
 Use the same command with the corresponding input directory, output directory, ID and revision. For Gemma 4, use a dedicated converter environment and run `python -m pip install transformers==5.5.0` after installing the converter requirements. Version 4.57.6 raised `'list' object has no attribute 'keys'` when loading the official tokenizer's additional tokens. The import records all source weights and the guide runs the text graph. For example, GPT-OSS `model.layers.0.self_attn.q_proj.weight` is a `BF16` matrix of shape `[4096, 2880]`. Expert layers have additional roles and axes.
 
+During import, the tool checks the source shard locations and passes the selected role names to the converter. At runtime the Kernel checks the converted file digest and validates its graph tensors. The recorded roles and locations describe the original source layout. Keep the receipt and weights under operator control, and reimport from the source definition when changing a binding.
+
 ## 2. Register sources and build the collection
 
 Each entry in `corpus.json` has a stable source ID and an original passage. For your own material, split on meaningful boundaries and retain qualifications, dates and enough context to interpret each passage. Keep the source-to-hash registration in `recipe.json` alongside the original data.
@@ -71,6 +73,8 @@ In the sample, `Read` resolves an ID to original text and `Passage` requests a n
 ```powershell
 dotnet run --project AIKernel.NET/samples/LocalRetrieval -c Release -p:UseAIKernelContractSource=false -p:UseReleasedCore=true -- models/e5 models/ranker work/index "What is the capital of France?" imports/gpt/profile.json openai/gpt-oss-20b 6cee5e81ee83917806bbde320786a8fb61efebee
 ```
+
+The MSBuild properties control transitive dependencies. `UseAIKernelContractSource=false` selects the released provider contracts. `UseReleasedCore=true` selects the released `AIKernel.Core` dependency of Kernel. Kernel itself, Hosting.DenseModels and DocumentSearch build from the sibling dev checkouts.
 
 The first run builds the index. Later runs reopen it with the recorded recipe. Omit the final three arguments to run retrieval and reranking alone. The following excerpt shows how the runnable project resolves a question to a source.
 

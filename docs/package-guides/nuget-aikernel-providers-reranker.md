@@ -61,7 +61,7 @@ Paris is the capital of France.
 
 ## Related packages and walkthroughs
 
-- [AIKernel.Contracts.Reranking](nuget-aikernel-contracts-reranking.md)
+- [AIKernel.Contracts.Reranking](https://aikernel.net/docs/package-guides/nuget-aikernel-contracts-reranking/)
 - [AIKernel.Providers.DocumentSearch](nuget-aikernel-providers-documentsearch.md)
 
-[Package use cases](index.md)
+[Package use cases](https://aikernel.net/docs/package-guides/)

@@ -19,7 +19,7 @@ updated: "2026-12-03"
 
 ## 試し方と結果の見方
 
-リンク先の検証例では 128 MiB と 192 MiB の設定で「東京」を含む応答を確認しています。モデルのルート外を指定した場合は、起動時に拒否されるケースも再現できます。
+[モデル予算の検証例](https://aikernel.net/tutorials/dotnet-model-budgets-jp/)では 128 MiB と 192 MiB の設定で「東京」を含む応答を確認しています。モデルのルート外を指定した場合は、起動時に拒否されるケースも再現できます。
 
 ## 導入する版
 
@@ -37,7 +37,7 @@ BONSAI_GGUF に GGUF のパス、BONSAI_PROFILE に登録 JSON のパスを設�
 
 必要なものは .NET 10 SDK です。空のディレクトリで `dotnet new console -f net10.0` を実行し、上記のパッケージを追加します。次のコードで `Program.cs` を置き換え、`dotnet run` を実行してください。
 
-[モデルと登録プロファイルの準備](/tutorials/dotnet-model-budgets-jp/)
+[モデルと登録プロファイルの準備](https://aikernel.net/tutorials/dotnet-model-budgets-jp/)
 
 ```csharp
 using AIKernel.Hosting;
@@ -68,8 +68,8 @@ cache_MiB=128, vram_bytes=0
 
 ## 組み合わせて使う
 
-- [AIKernel.Hosting](nuget-aikernel-hosting-jp.md)
-- [AIKernel.Providers.LocalLlm](nuget-aikernel-providers-localllm-jp.md)
-- [設定と出力をサンプルで照合する](../tutorials/dotnet-model-budgets-jp.md)
+- [AIKernel.Hosting](https://aikernel.net/docs/package-guides/nuget-aikernel-hosting-jp/)
+- [AIKernel.Providers.LocalLlm](https://aikernel.net/docs/package-guides/nuget-aikernel-providers-localllm-jp/)
+- [設定と出力をサンプルで照合する](https://aikernel.net/tutorials/dotnet-model-budgets-jp/)
 
-[パッケージ別ユースケース](index-jp.md)
+[パッケージ別ユースケース](https://aikernel.net/docs/package-guides/index-jp/)

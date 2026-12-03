@@ -19,7 +19,7 @@ Markdown やテキストの文書と公開範囲を設定し、目的に合わ�
 
 ## 試し方と結果の見方
 
-既知の一文を検索し、返った抜粋を元ファイルと照合します。公開範囲が異なる文書も用意し、その要求で参照できる文書だけが候補になったかを確認します。
+既知の一文を検索し、返った抜粋を元ファイルと照合します。以下の例は指定フォルダーの文書をキーワードで検索します。元の資料をE5で索引化する手順は冒頭のナレッジDBガイドにあります。
 
 ## 導入する版
 
@@ -65,4 +65,4 @@ policy.md#L1  Backup retention is 30 days.
 - [AIKernel.Providers.Embedding](nuget-aikernel-providers-embedding-jp.md)
 - [AIKernel.Providers.Reranker](nuget-aikernel-providers-reranker-jp.md)
 
-[パッケージ別ユースケース](index-jp.md)
+[パッケージ別ユースケース](https://aikernel.net/docs/package-guides/index-jp/)

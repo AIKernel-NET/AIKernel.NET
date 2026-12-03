@@ -26,6 +26,8 @@ py -3.12 -m venv .venv
 .venv/Scripts/python AIKernel.Core/tools/local-llm/register_snapshot.py models/gpt-oss-20b imports/gpt --converter converter --model-id openai/gpt-oss-20b --revision 6cee5e81ee83917806bbde320786a8fb61efebee
 ```
 
+Linux・macOS で仮想環境を作るには `python3.12 -m venv .venv` を実行し、以後は `.venv/bin/python` を使います。
+
 登録ツールがテンソルとシャードの対応を照合し、入力ファイルのSHA-256、変換器の版、生成した重みのSHA-256を `profile.json` に記録します。実行には同じフォルダーの `weights.gguf` を使います。変換には元データ・一時ファイル・出力を同時に置ける空き容量が必要です。推論は重みをSSDからCPUのRAMキャッシュへ読み込みます。サンプルのプロセス常駐量の設定は70億バイト、重みキャッシュは20億バイトです。
 
 ### 行列の定義を編集する
@@ -50,6 +52,8 @@ py -3.12 -m venv .venv
 
 モデルを替える場合は、入力フォルダー、出力フォルダー、ID、版を表の組に合わせて変更します。Gemma 4のテキスト経路には、変換器の依存関係を導入した専用仮想環境で追加して `python -m pip install transformers==5.5.0` を実行します。4.57.6では公式トークナイザーの追加トークン設定を読む際に `'list' object has no attribute 'keys'` が発生しました。各プロファイルには元のマルチモーダル重みも記録しますが、ガイドが呼ぶのはテキスト生成です。例えばGPT-OSSの `model.layers.0.self_attn.q_proj.weight` は `BF16` の `[4096, 2880]` です。expertを持つ層には、これとは別の役割と軸があります。
 
+登録時にツールが元のシャードと配置表を照合し、指定した役割名を変換器に渡します。推論時のKernelは変換済みファイルのSHA-256と演算グラフのテンソルを検査します。役割・配置表は元データへ遡るための記録です。登録後はプロファイルと重みを同じ管理者のもとに置き、対応を変更するときは元の定義から再登録します。
+
 ## 2. 資料と埋め込みモデルを登録し、コレクションを作る
 
 サンプルの `corpus.json` は出典IDと原文、`recipe.json` は構築記録です。自分の資料を使う場合は、前後の意味を保てる単位に分割し、各断片に安定したIDを付けます。同じIDに異なる本文を割り当てるときは、構築記録も更新します。
@@ -71,6 +75,8 @@ await LocalVectorCollection.BuildAsync(index, recipe, model, Read, Passage);
 ```powershell
 dotnet run --project AIKernel.NET/samples/LocalRetrieval -c Release -p:UseAIKernelContractSource=false -p:UseReleasedCore=true -- models/e5 models/ranker work/index "What is the capital of France?" imports/gpt/profile.json openai/gpt-oss-20b 6cee5e81ee83917806bbde320786a8fb61efebee
 ```
+
+2つのMSBuild設定は依存関係に適用されます。`UseAIKernelContractSource=false` は Providers が公開版の契約を使う指定、`UseReleasedCore=true` は Kernel 内部が参照する基盤パッケージ `AIKernel.Core` の指定です。Kernel、Hosting.DenseModels、DocumentSearch 自体は隣接する dev ソースからビルドします。
 
 初回に索引を生成します。次回は同じ構築記録で開きます。検索・再順位付けまでを試す場合は、最後の3引数を省略します。次の抜粋は実行コードと同じ手順です。
 

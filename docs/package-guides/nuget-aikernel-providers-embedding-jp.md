@@ -41,12 +41,17 @@ EMBEDDING_DIR に E5 の model.onnx と tokenizer.json があるディレクト�
 
 ```csharp
 using AIKernel.Providers.Embedding;
+using AIKernel.Dtos.Providers.Embedding;
 
 await using var provider = new LocalEmbeddingProvider(new LocalEmbeddingSettings {
     ModelDirectory = Environment.GetEnvironmentVariable("EMBEDDING_DIR"), CpuThreads = 2
 });
 await provider.InitializeAsync();
-var vector = await provider.EmbedAsync("Where is the railway station?");
+var result = await provider.GenerateEmbeddingsAsync(new EmbeddingRequest {
+    ModelId = "intfloat/multilingual-e5-small", Normalize = true, Purpose = EmbeddingPurpose.Query,
+    Inputs = [new EmbeddingInput.Text("Where is the railway station?")]
+}, CancellationToken.None);
+var vector = result.Items.Single().Dense!;
 Console.WriteLine($"dimensions={vector.Length}, norm={Math.Sqrt(vector.Sum(x => (double)x*x)):F3}");
 ```
 
@@ -58,8 +63,8 @@ dimensions=384, norm=1.000
 
 ## 組み合わせて使う
 
-- [AIKernel.Contracts.Embedding](nuget-aikernel-contracts-embedding-jp.md)
+- [AIKernel.Contracts.Embedding](https://aikernel.net/docs/package-guides/nuget-aikernel-contracts-embedding-jp/)
 - [AIKernel.Providers.DocumentSearch](nuget-aikernel-providers-documentsearch-jp.md)
-- [CPU の埋め込みで文書を探す](../tutorials/dotnet-local-embeddings-jp.md)
+- [CPU の埋め込みで文書を探す](https://aikernel.net/tutorials/dotnet-local-embeddings-jp/)
 
-[パッケージ別ユースケース](index-jp.md)
+[パッケージ別ユースケース](https://aikernel.net/docs/package-guides/index-jp/)

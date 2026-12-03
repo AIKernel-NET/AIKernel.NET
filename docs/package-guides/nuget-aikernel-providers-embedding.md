@@ -41,12 +41,17 @@ Use the .NET 10 SDK. In an empty directory run `dotnet new console -f net10.0` a
 
 ```csharp
 using AIKernel.Providers.Embedding;
+using AIKernel.Dtos.Providers.Embedding;
 
 await using var provider = new LocalEmbeddingProvider(new LocalEmbeddingSettings {
     ModelDirectory = Environment.GetEnvironmentVariable("EMBEDDING_DIR"), CpuThreads = 2
 });
 await provider.InitializeAsync();
-var vector = await provider.EmbedAsync("Where is the railway station?");
+var result = await provider.GenerateEmbeddingsAsync(new EmbeddingRequest {
+    ModelId = "intfloat/multilingual-e5-small", Normalize = true, Purpose = EmbeddingPurpose.Query,
+    Inputs = [new EmbeddingInput.Text("Where is the railway station?")]
+}, CancellationToken.None);
+var vector = result.Items.Single().Dense!;
 Console.WriteLine($"dimensions={vector.Length}, norm={Math.Sqrt(vector.Sum(x => (double)x*x)):F3}");
 ```
 
@@ -58,8 +63,8 @@ dimensions=384, norm=1.000
 
 ## Related packages and walkthroughs
 
-- [AIKernel.Contracts.Embedding](nuget-aikernel-contracts-embedding.md)
+- [AIKernel.Contracts.Embedding](https://aikernel.net/docs/package-guides/nuget-aikernel-contracts-embedding/)
 - [AIKernel.Providers.DocumentSearch](nuget-aikernel-providers-documentsearch.md)
-- [Retrieve documents with CPU embeddings](../tutorials/dotnet-local-embeddings.md)
+- [Retrieve documents with CPU embeddings](https://aikernel.net/tutorials/dotnet-local-embeddings/)
 
-[Package use cases](index.md)
+[Package use cases](https://aikernel.net/docs/package-guides/)

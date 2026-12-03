@@ -19,7 +19,7 @@ Configure the model root, SSD or RAM placement and cache budget for the same cha
 
 ## What to try and what to check
 
-The linked walkthrough records a reply containing 東京 with both 128 MiB and 192 MiB cache settings. It also exercises startup rejection for a model path outside the configured root.
+The [model-budget walkthrough](https://aikernel.net/tutorials/dotnet-model-budgets/) records a reply containing 東京 with both 128 MiB and 192 MiB cache settings. It also exercises startup rejection for a model path outside the configured root.
 
 ## Install this release
 
@@ -37,7 +37,7 @@ Set BONSAI_GGUF to the checkpoint and BONSAI_PROFILE to its registration JSON. A
 
 Use the .NET 10 SDK. In an empty directory run `dotnet new console -f net10.0` and add the package with the command above. Replace `Program.cs` with the code below and run `dotnet run`.
 
-[Prepare the checkpoint and registration profile](/tutorials/dotnet-model-budgets/)
+[Prepare the checkpoint and registration profile](https://aikernel.net/tutorials/dotnet-model-budgets/)
 
 ```csharp
 using AIKernel.Hosting;
@@ -68,8 +68,8 @@ cache_MiB=128, vram_bytes=0
 
 ## Related packages and walkthroughs
 
-- [AIKernel.Hosting](nuget-aikernel-hosting.md)
-- [AIKernel.Providers.LocalLlm](nuget-aikernel-providers-localllm.md)
-- [Run the model-budget walkthrough](../tutorials/dotnet-model-budgets.md)
+- [AIKernel.Hosting](https://aikernel.net/docs/package-guides/nuget-aikernel-hosting/)
+- [AIKernel.Providers.LocalLlm](https://aikernel.net/docs/package-guides/nuget-aikernel-providers-localllm/)
+- [Run the model-budget walkthrough](https://aikernel.net/tutorials/dotnet-model-budgets/)
 
-[Package use cases](index.md)
+[Package use cases](https://aikernel.net/docs/package-guides/)

@@ -9,6 +9,7 @@ using AIKernel.Providers.Reranker;
 
 if (args.Length is not (4 or 7))
     throw new ArgumentException("Usage: LocalRetrieval E5_DIR RERANKER_DIR INDEX_DIR QUERY [PROFILE MODEL_ID REVISION]");
+Console.OutputEncoding = System.Text.Encoding.UTF8;
 var corpus = Load<Dictionary<string, string>>("corpus.json");
 var recipe = Load<VectorBuildRecipe>("recipe.json");
 string index = Path.Combine(Path.GetFullPath(args[2]), "index.json");
@@ -30,13 +31,15 @@ await using (var ranker = new LocalRerankerProvider(new LocalRerankerSettings { 
         }, ct);
         return result.Items.Single().Dense!;
     }
-    Task<string> Read(string source, CancellationToken ct) => Task.FromResult(corpus[source]);
+    Task<string> Read(string source, CancellationToken ct) => Task.FromResult(corpus.TryGetValue(source, out var text) ? text :
+        throw new InvalidDataException($"Source '{source}' is missing from corpus.json. Restore the original passage."));
     Task<float[]> Passage(string text, CancellationToken ct) => Embed(text, EmbeddingPurpose.Document, ct);
     if (!File.Exists(index) || Environment.GetEnvironmentVariable("AIKERNEL_REBUILD_INDEX") == "1")
         await LocalVectorCollection.BuildAsync(index, recipe, encoder, Read, Passage);
     var collection = LocalVectorCollection.Open(index, recipe, encoder);
     var query = await Embed(question, EmbeddingPurpose.Query, default);
     hits = await collection.SearchAsync(encoder, query, 4, Read);
+    if (hits.Count == 0) throw new InvalidDataException("No source passages matched. Check the collection and query before reranking.");
     bool verify = Environment.GetEnvironmentVariable("AIKERNEL_VERIFY_REBUILD") == "1";
     var ranked = await ranker.RerankAsync(new RerankRequest {
         Query = question, Candidates = hits.Select(hit => new RerankCandidate(hit.Text)).ToArray(), TopK = verify ? null : 2
@@ -75,4 +78,5 @@ if (args.Length == 7)
     Console.WriteLine($"{session.ExecutionBackend}\t{answer.Text}");
 }
 
-static T Load<T>(string file) => JsonSerializer.Deserialize<T>(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, file)))!;
+static T Load<T>(string file) => JsonSerializer.Deserialize<T>(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, file)))
+    ?? throw new InvalidDataException($"Expected data in {file}. Restore the sample corpus and recipe.");
