@@ -1,0 +1,43 @@
+{
+  "Model": {
+    "Id": "intfloat/multilingual-e5-small",
+    "Revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "Dimensions": 384
+  },
+  "Preparation": "One UTF-8 JSON value per chunk; passage/query prefixes; L2 normalization; FP32 ONNX; CPU threads=2; exact cosine; ordinal ID ties.",
+  "Sources": [
+    {
+      "Id": "cache",
+      "Sha256": "b59baab3fcb14b8f261a43b754cf94c92c1a399fc83e62f6901e4e598d748b6d"
+    },
+    {
+      "Id": "copper",
+      "Sha256": "28cc8d0f32b2a3fff9d966925855f43f258b6ac18a1e75a09c632972aa95b7e2"
+    },
+    {
+      "Id": "france",
+      "Sha256": "557be7eca214f1889cdb6dfa348eb7c937648c9d6be72bfc1b8204adf7552a43"
+    },
+    {
+      "Id": "japan",
+      "Sha256": "09aee5b812780dc3105df7a8016cb776894426aeb1a7dc58b32b6b122141c60a"
+    },
+    {
+      "Id": "kyoto",
+      "Sha256": "05a09bf155b6c7a155618dec3eb7ed3bdf53c5788b6954e62cf65520376d084d"
+    },
+    {
+      "Id": "lyon",
+      "Sha256": "1b2f534fc4cb524e0f3f4fd9a9c7b0063c54f3fe09d9a68bf6ab6114a6c17251"
+    },
+    {
+      "Id": "ocean",
+      "Sha256": "31518287b7ae4e7b65e3856d95c99f4fea8d837cc871e3d00b7fb8156a5d3309"
+    },
+    {
+      "Id": "rail",
+      "Sha256": "24ab503755fcf78353680e9b647dfcaba79084d1143e88f022d94e23b663fbb9"
+    }
+  ],
+  "Quantization": "symmetric-int8/per-vector-max/127/nearest-even"
+}

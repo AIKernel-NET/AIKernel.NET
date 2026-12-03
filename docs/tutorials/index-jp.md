@@ -24,6 +24,8 @@ updated: "2026-11-12"
 
 ## 3. 作りたいアプリに進む
 
+手元の資料を質問から引き、原文と出典付きで回答する例は[ナレッジDBを作る](local-knowledge-db-jp.md)にあります。
+
 外部モデルを使う場合は[Providerの選び方](../providers/provider-model-jp.md)、Webアプリの場合は[ブラウザー側の前提](../wasm/runtime-jp.md)へ進みます。先に完成した環境を観察したい場合は[Doomデモ](../doom/demo-overview-jp.md)が参考になります。
 
 分からない言葉は[用語集](../glossary/index-jp.md)、実行できないときは[トラブル対応](../runtime/index-jp.md)を参照してください。各段階で動作を確かめてから次の機能を追加すると、失敗の原因を絞りやすくなります。

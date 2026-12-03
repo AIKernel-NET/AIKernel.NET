@@ -24,6 +24,8 @@ Learn in stages: establish the execution environment, understand the code, then 
 
 ## 3. Move toward your application
 
+To answer questions using your own passages and their source IDs, follow [Build a searchable knowledge database](local-knowledge-db.md).
+
 For an external model, read [Choose a provider](../providers/provider-model.md). For a web application, read [browser prerequisites](../wasm/runtime.md). To observe an existing application first, explore the [Doom demo](../doom/demo-overview.md).
 
 Use the [glossary](../glossary/index.md) for terminology and [troubleshooting](../runtime/index.md) for execution failures. Verify each stage before adding another capability so that you can identify where a failure begins.

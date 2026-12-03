@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../AIKernel.Core/src/AIKernel.Hosting.DenseModels/AIKernel.Hosting.DenseModels.csproj" />
+    <ProjectReference Include="../../../AIKernel.Providers/src/Retrieval/AIKernel.Providers.DocumentSearch/AIKernel.Providers.DocumentSearch.csproj" />
+    <PackageReference Include="AIKernel.Providers.Embedding" Version="[0.3.0.1]" />
+    <PackageReference Include="AIKernel.Providers.Reranker" Version="[0.3.0.1]" />
+    <None Update="corpus.json;recipe.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
