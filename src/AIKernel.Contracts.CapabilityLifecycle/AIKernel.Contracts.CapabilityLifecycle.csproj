@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>AIKernel.Contracts.CapabilityLifecycle</PackageId>
+    <PackageVersion>0.4.0</PackageVersion>
+    <Version>$(PackageVersion)</Version>
+    <AssemblyVersion>0.4.0.0</AssemblyVersion>
+    <FileVersion>0.4.0.0</FileVersion>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+    <PackageValidationBaselineVersion />
+    <Title>AIKernel Capability lifecycle contracts</Title>
+    <Description>Registers, verifies and activates mounted capability artifacts.</Description>
+    <PackageReleaseNotes>Initial 0.4.0 contract candidate.</PackageReleaseNotes>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AIKernel.Dtos" Version="[0.3.0.1]" />
+    <ProjectReference Include="../AIKernel.Contracts.PackageManagement/AIKernel.Contracts.PackageManagement.csproj" />
+    <None Update="README.md" Pack="true" PackagePath="README.md" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="LICENSE" />
+  </ItemGroup>
+</Project>
