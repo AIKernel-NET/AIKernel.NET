@@ -1,6 +1,6 @@
 # Provider Placement ABI v1
 
-This package adds capability and placement contracts under `AIKernel.Dtos.Providers` and `AIKernel.Abstractions.Providers`. Existing AIKernel 0.1.4 provider interfaces keep their original signatures. Reference `AIKernel.Kernel.ProviderPlacement` for placement and score validation.
+This package adds capability and placement contracts under `AIKernel.Dtos.Providers` and `AIKernel.Abstractions.Providers`. Package 0.4.0 targets .NET 11 and depends on AIKernel.Dtos 0.4.0. The placement wire schema remains at version 1. Reference `AIKernel.Kernel.ProviderPlacement` for placement and score validation.
 
 Register a provider and its model IDs for each node. Send the registry snapshot separately from the node's capability and load observation. Refresh both every 10 seconds. The scheduler excludes snapshots older than 30 seconds and nodes without the requested provider and model. Schema version 1 is retained for compatible additions.
 
