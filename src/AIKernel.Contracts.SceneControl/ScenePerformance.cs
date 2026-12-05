@@ -96,7 +96,8 @@ public interface IScenePerformanceCapability
         ScenePerformanceTarget target, IReadOnlyList<string> channels, IReadOnlyList<SceneControlValue> values,
         TimeSpan duration, CancellationToken cancellationToken = default);
 
-    /// <summary>Applies a frame to still-owned channels of a valid lease.</summary>
+    /// <summary>Atomically applies a valid frame. An update containing a previously granted, subsequently
+    /// revoked channel is refused with Conflict; no part of the update takes effect.</summary>
     ValueTask<SceneResult<ScenePerformanceLease>> ApplyAsync(
         string leaseId, IReadOnlyList<SceneControlValue> values, CancellationToken cancellationToken = default);
 
@@ -107,4 +108,14 @@ public interface IScenePerformanceCapability
     /// <summary>Releases still-owned channels. Expiry and release preserve subsequent manual changes.</summary>
     ValueTask<SceneResult<ScenePerformanceLease>> ReleaseAsync(
         string leaseId, CancellationToken cancellationToken = default);
+}
+
+/// <summary>Optional read-only access to temporary controls for an authorized renderer.</summary>
+/// <remarks>The host provides the scene and caller context. Expired and manually overridden channels
+/// are excluded. Persistent controls continue to be available through ISceneControlCapability.</remarks>
+public interface IScenePerformanceFrameReader
+{
+    /// <summary>Returns the currently owned transient values for one model in this scene.</summary>
+    ValueTask<SceneResult<IReadOnlyList<SceneControlValue>>> ReadFrameAsync(
+        string modelId, CancellationToken cancellationToken = default);
 }

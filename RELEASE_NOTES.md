@@ -2,6 +2,10 @@
 
 [日本語](RELEASE_NOTES-ja.md)
 
+## 0.4.0 release candidate
+
+The VFS provider and Kernel session factories now return `Task<IVfsSession>`. This breaks source and binary compatibility with the 0.3.x `Task<IVfsSessionHandle>` return type. Update providers and consumers together, then rebuild. Consumers that need the old ABI can stay on the published 0.3.x series. [Migration notes](src/FoundationPackages-0.4.0.md)
+
 ## 0.3.1
 
 AIKernel.Contracts.Images 0.3.1 was finalized before the 0.3.0 integration wave and is the image contract used by the 0.3.1 image providers.

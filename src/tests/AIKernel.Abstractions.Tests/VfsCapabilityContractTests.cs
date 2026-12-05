@@ -15,7 +15,7 @@ public sealed class VfsCapabilityContractTests
     [Fact]
     public async Task FullSessionExposesImplementedCapabilities()
     {
-        IVfsSessionHandle session = new FullVfsSession();
+        IVfsSession session = new FullVfsSession();
 
         Assert.IsAssignableFrom<IReadableVfsSession>(session);
         Assert.IsAssignableFrom<IWritableVfsSession>(session);
@@ -44,20 +44,29 @@ public sealed class VfsCapabilityContractTests
     }
 
     [Fact]
-    public async Task WriteOnlySessionCanBeReturnedAndDisposedThroughTheHandle()
+    public void PublicFactoriesReturnTheCanonicalCompositeSession()
+    {
+        foreach (var factory in new[] { typeof(IVfsProvider), typeof(AIKernel.Abstractions.Kernel.IKernelVfsSessionFactory) })
+            Assert.Equal(typeof(Task<IVfsSession>), factory.GetMethod("OpenSessionAsync")!.ReturnType);
+        Assert.Equal(new Version(0, 4, 0, 0), typeof(IVfsSession).Assembly.GetName().Version);
+    }
+
+    [Fact]
+    public async Task WriteOnlyCapabilityHasAnIndependentLifetimeAndCannotBeReturnedAsACompositeSession()
     {
         var writer = new WriteOnlyVfsSession();
-        await using (IVfsSessionHandle session = writer)
+        await using (var session = writer)
         {
             Assert.Equal("writer", session.SessionId);
-            Assert.False(session is IReadableVfsSession);
+            Assert.False(typeof(IReadableVfsSession).IsInstanceOfType(session));
+            Assert.False(typeof(IVfsSession).IsInstanceOfType(session));
             await Assert.IsAssignableFrom<IWritableVfsSession>(session).WriteFileAsync("/test", [42]);
         }
         Assert.True(writer.Disposed);
         Assert.Equal(new byte[] { 42 }, writer.Content);
     }
 
-    private sealed class WriteOnlyVfsSession : IWritableVfsSession
+    private sealed class WriteOnlyVfsSession : IWritableVfsSession, IAsyncDisposable
     {
         public string SessionId => "writer";
         public byte[]? Content { get; private set; }
@@ -101,7 +110,7 @@ public sealed class VfsCapabilityContractTests
         }
     }
 
-    private sealed class FullVfsSession : IReadableVfsSession, IWritableVfsSession, IDeletableVfsSession, INavigableVfsSession, IQueryableVfsSession
+    private sealed class FullVfsSession : IVfsSession
     {
         /// <summary>
         /// EN: Gets a test helper value. JA: テスト用の値を取得します。
@@ -112,9 +121,9 @@ public sealed class VfsCapabilityContractTests
         /// EN: Documentation for public API. JA: ReadFileAsync を実行します。
         /// </summary>
 
-        public Task<IReadableVfsFile> ReadReadableFileAsync(string path)
+        public Task<IVfsFile> ReadFileAsync(string path)
         {
-            return Task.FromResult<IReadableVfsFile>(new ReadableFile(path));
+            return Task.FromResult<IVfsFile>(new ReadableFile(path));
         }
         /// <summary>
         /// EN: Executes WriteFileAsync.
@@ -129,9 +138,9 @@ public sealed class VfsCapabilityContractTests
         /// <summary>
         /// EN: Executes a test helper member. JA: テスト用のメンバーを実行します。
         /// </summary>
-        public Task<INavigableVfsDirectory> GetNavigableDirectoryAsync(string path)
+        public Task<IVfsDirectory> GetDirectoryAsync(string path)
         {
-            return Task.FromResult<INavigableVfsDirectory>(new NavigableDirectory(path));
+            return Task.FromResult<IVfsDirectory>(new NavigableDirectory(path));
         }
         /// <summary>
         /// EN: Executes ExistsAsync.

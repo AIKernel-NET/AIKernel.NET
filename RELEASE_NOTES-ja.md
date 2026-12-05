@@ -2,6 +2,10 @@
 
 [English](RELEASE_NOTES.md)
 
+## 0.4.0 公開候補
+
+VFS の Provider と Kernel のセッション生成は `Task<IVfsSession>` を返します。0.3.x の `Task<IVfsSessionHandle>` からの破壊的変更です。移行時は Provider と利用側を併せて更新し、再ビルドしてください。旧契約を使う利用者は公開済みの 0.3.x に留まれます。[移行メモ](src/FoundationPackages-0.4.0.md)
+
 ## 0.3.1
 
 AIKernel.Contracts.Images 0.3.1 は 0.3.0 の統合作業に先立って確定した画像編集用の共有契約です。0.3.1 の画像系Providerが参照します。

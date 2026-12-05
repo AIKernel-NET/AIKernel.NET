@@ -133,6 +133,8 @@ public interface IPackageMountTable
         CancellationToken cancellationToken = default);
 
     /// <summary>Removes the mapping only when no capability, dependent mount or open VFS handle pins it.</summary>
+    /// <remarks>One host authority must serialize pin acquisition, release and unmount for the same mount.
+    /// A lifecycle implementation and its mount table must share that authority.</remarks>
     ValueTask<PackageResult<PackageMountReceipt>> UnmountAsync(
         string mountId, CancellationToken cancellationToken = default);
 }
