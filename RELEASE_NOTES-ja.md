@@ -4,6 +4,8 @@
 
 ## 0.4.0 公開候補
 
+0.4.0は.NET 11を対象とします。先行する0.3.xの移行版で旧VFS契約にObsolete属性を付け、移行案内期間を設けます。0.3.xの対象フレームワークは従来どおりで、公開時期は未定です。
+
 VFS の Provider と Kernel のセッション生成は `Task<IVfsSession>` を返します。0.3.x の `Task<IVfsSessionHandle>` からの破壊的変更です。移行時は Provider と利用側を併せて更新し、再ビルドしてください。旧契約を使う利用者は公開済みの 0.3.x に留まれます。[移行メモ](src/FoundationPackages-0.4.0.md)
 
 ## 0.3.1

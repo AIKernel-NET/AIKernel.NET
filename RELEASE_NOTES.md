@@ -4,6 +4,8 @@
 
 ## 0.4.0 release candidate
 
+0.4.0 targets .NET 11. A separate 0.3.x transition release on its existing framework will mark the old VFS interface obsolete before the migration period. Publication dates are pending.
+
 The VFS provider and Kernel session factories now return `Task<IVfsSession>`. This breaks source and binary compatibility with the 0.3.x `Task<IVfsSessionHandle>` return type. Update providers and consumers together, then rebuild. Consumers that need the old ABI can stay on the published 0.3.x series. [Migration notes](src/FoundationPackages-0.4.0.md)
 
 ## 0.3.1

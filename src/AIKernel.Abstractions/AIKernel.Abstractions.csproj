@@ -7,7 +7,7 @@
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
     <PackageValidationBaselineVersion />
     <PackageReleaseNotes>0.4.0 foundation. VFS factories return IVfsSession. Consumers migrating from 0.3.x must update and rebuild.</PackageReleaseNotes>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
 
