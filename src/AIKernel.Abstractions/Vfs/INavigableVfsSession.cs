@@ -15,4 +15,11 @@ public interface INavigableVfsSession
     /// <param name="path">[EN] Documents this public package API member. [JA] ディレクトリパス path パラメーターです。</param>
     /// <returns>[EN] Documents this public package API member. [JA] 階層移動可能なディレクトリ 結果を返します。</returns>
     Task<INavigableVfsDirectory> GetNavigableDirectoryAsync(string path);
+
+    /// <summary>EN: Checks cancellation before dispatch. JA: 要求取消を確認してから実行します。</summary>
+    Task<INavigableVfsDirectory> GetNavigableDirectoryAsync(string path, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return GetNavigableDirectoryAsync(path);
+    }
 }

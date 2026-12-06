@@ -30,5 +30,6 @@ public interface IProviderManifestValidator
 /// <summary>Validation with explicit rules for synchronous catalog and registry operations.</summary>
 public interface IConfiguredManifestValidator : IProviderManifestValidator
 {
+    /// <summary>Applies the supplied rules synchronously and returns diagnostics for an absent or invalid descriptor.</summary>
     ProviderManifestValidationResult Validate(ProviderManifestDescriptor? descriptor, ProviderManifestValidationOptions options);
 }

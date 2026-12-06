@@ -28,7 +28,7 @@ public abstract record PackageVersionRequest
     /// <summary>One exact version. A prerelease can be specified explicitly.</summary>
     public sealed record Exact(string Version) : PackageVersionRequest;
 
-    /// <summary>The highest eligible stable version. This is the proposed meaning of CLI 'last'.</summary>
+    /// <summary>The highest eligible stable version. CLI 'last' excludes prereleases.</summary>
     public sealed record LatestStable : PackageVersionRequest;
 
     /// <summary>A dependency range in the specified source's syntax.</summary>

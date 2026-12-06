@@ -24,7 +24,9 @@ public enum PackageFailure
     /// <summary>A configured source was unavailable.</summary>
     SourceUnavailable,
     /// <summary>Verified content or authoritative state could not be read or persisted.</summary>
-    StorageFailure
+    StorageFailure,
+    /// <summary>Registered sources disagree on the digest of the same package version.</summary>
+    RepositoryHashConflict
 }
 
 /// <summary>One mutually exclusive operation outcome. Refusals identify the failing package when known.</summary>
@@ -85,7 +87,7 @@ public interface IPackageSource
 /// <summary>Builds a source-qualified install plan without running or installing packages.</summary>
 public interface IPackageDependencyResolver
 {
-    /// <summary>Rejects ambiguous unqualified roots, unresolved dependencies, cycles and conflicts.</summary>
+    /// <summary>Resolves eligible repositories in configured order and rejects conflicting digests, unresolved dependencies and cycles.</summary>
     ValueTask<PackageResult<PackageResolution>> ResolveAsync(
         PackageRequirement root, PackageTarget target, CancellationToken cancellationToken = default);
 }
