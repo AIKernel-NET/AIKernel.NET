@@ -5,6 +5,7 @@
   <Project Path="AIKernel.Abstractions/AIKernel.Abstractions.csproj" />
   <Project Path="AIKernel.Contracts/AIKernel.Contracts.csproj" />
   <Project Path="AIKernel.Contracts.Images/AIKernel.Contracts.Images.csproj" />
+  <Project Path="AIKernel.Contracts.Video/AIKernel.Contracts.Video.csproj" />
   <Project Path="AIKernel.Contracts.PackageManagement/AIKernel.Contracts.PackageManagement.csproj" />
   <Project Path="AIKernel.Contracts.ProviderPlacement/AIKernel.Contracts.ProviderPlacement.csproj" />
   <Project Path="AIKernel.Contracts.CapabilityLifecycle/AIKernel.Contracts.CapabilityLifecycle.csproj" />
