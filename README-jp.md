@@ -1,7 +1,7 @@
 ---
-updated: 2026-12-03
+updated: 2026-12-07
 published: 2026-06-16
-version: "0.3.1"
+version: "0.4.0"
 edition: "Release"
 status: "Released"
 issuer: ai-kernel@aikernel.net
@@ -10,7 +10,7 @@ maintainer: "拓也（AIKernel プロジェクト メンテナー）"
 
 # AIKernel.NET
 
-AIKernel.NET はSDKの共有契約を管理します。NuGet の現行系列は `0.3.x` です。基盤契約は `0.3.0.1`、画像契約は `0.3.1` です。
+AIKernel.NET は SDK の共有契約を管理します。基盤契約・画像契約を含む NuGet 0.4.0 の対象は .NET 11 です。[用途別の導入ガイド](https://aikernel.net/guides/0-4-0/)
 
 ![AIKernel.NET Logo](docs/assets/aikernel-logo.png)
 
@@ -35,13 +35,13 @@ AIKernelは、AIアプリの実行条件、外部機能との接続、処理の�
 
 [ガイド全体](docs/index-jp.md) · [AIアシスタントと開発する](https://aikernel.net/ai/) · [English](README.md)
 
-0.1.3をお使いの方は、[0.1.4への移行ガイド](docs/overview/upgrade-0-1-4-jp.md)でモデルの選び方と更新後の確認手順を参照できます。[リリースノート](RELEASE_NOTES-ja.md)
+[0.3.x から 0.4.0 に移行する](https://aikernel.net/docs/overview/upgrade-0-4-0-jp/) · [リリースノート](RELEASE_NOTES-ja.md)
 
 ---
 
 ## 現行の公開パッケージ
 
-[NuGetの現行パッケージ](https://www.nuget.org/profiles/AIKernel-NET)と [PyPIのPythonバインディング](https://pypi.org/project/aikernel-net/0.3.0.1/) を参照してください。
+[NuGetの現行パッケージ](https://www.nuget.org/profiles/AIKernel-NET)と [PyPIのPythonバインディング](https://pypi.org/project/aikernel-net/0.4.0/) を参照してください。
 
 ---
 
@@ -181,19 +181,7 @@ Enterprise   = 運用拡張
 
 ## リポジトリマッピング
 
-AIKernel は複数のリポジトリで構成されます。  
-本リポジトリでは、全ソリューションで共有される契約レイヤーを管理します。
-
-| リポジトリ | 役割 | 主なディレクトリ / プロジェクト例 | 生成アーティファクト | 主な依存先 |
-| --- | --- | --- | --- | --- |
-| **AIKernel.NET** | 共通契約レイヤー | `Contracts`, DTOs, Enums | NuGet 契約パッケージ | なし |
-| **AIKernel.Core** | Core Platform | `Core/`, `Kernel/`, `Providers/`, `VfsProviders/`, `Server/`, `Hosting/` | NuGet ライブラリ | **AIKernel.NET** |
-| **AIKernel.SDK** | 外部クライアントライブラリ | `AIKernel.SDK` | NuGet クライアントパッケージ | **AIKernel.NET**, **AIKernel.Core** |
-| **AIKernel.Web** | 管理コンソール | `admin-web` | SPA ビルドアーティファクト | **AIKernel.NET**, **AIKernel.Core** |
-| **AIKernel.Infra** | デプロイ定義・環境設定 | `terraform/`, `k8s/`, `helm/` | マニフェスト | 全リポジトリ参照 |
-| **AIKernel.Tools** | 開発支援・CI テンプレート | `cli/`, `generators/`, `ci-templates/` | CLI バイナリ、CI テンプレート | 全リポジトリ参照 |
-| **AIKernel.Docs** | ドキュメント集約 | `architecture/`, `runbooks/` | ドキュメントサイト | 全リポジトリ参照 |
-| **AIKernel.Enterprise** | Enterprise 向けソリューション | `solutions/`, `services/`, `workers/`, `charts/` | プライベートコンテナイメージ、Helm チャート | **AIKernel.NET**, **AIKernel.Core**, **AIKernel.Infra** |
+[公開リポジトリ一覧](https://github.com/orgs/AIKernel-NET/repositories?type=public)で配布元を確認できます。[パッケージ導入ガイド](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE-jp/)では、契約、実行基盤、ホスト、Provider を用途に合わせて選べます。
 
 ---
 

@@ -1,7 +1,7 @@
 ---
-updated: 2026-12-03
+updated: 2026-12-07
 published: 2026-06-16
-version: "0.3.1"
+version: "0.4.0"
 edition: "Release"
 status: "Release"
 issuer: ai-kernel@aikernel.net
@@ -10,7 +10,7 @@ maintainer: "Takuya (AIKernel Project Maintainer)"
 
 # AIKernel.NET
 
-AIKernel.NET owns the SDK’s shared contracts. The current NuGet series is `0.3.x`. The foundational contracts are `0.3.0.1`, and the image contracts are `0.3.1`.
+AIKernel.NET owns the shared SDK contracts, including the foundation and image contracts. The 0.4.0 NuGet packages target .NET 11. [Installation by use case](https://aikernel.net/en/guides/0-4-0/)
 
 ![AIKernel.NET Logo](docs/assets/aikernel-logo.png)
 
@@ -33,13 +33,13 @@ AIKernel is a .NET foundation for composing AI execution conditions, external ca
 
 [All guides](docs/index.md) · [Develop with an AI assistant](https://aikernel.net/en/ai/) · [日本語](README-jp.md)
 
-The [0.1.4 upgrade guide](docs/overview/upgrade-0-1-4.md) covers model selection and how to check your first reply after an update. [Release notes](RELEASE_NOTES.md)
+[Upgrade from 0.3.x to 0.4.0](https://aikernel.net/docs/overview/upgrade-0-4-0/) · [Release notes](RELEASE_NOTES.md)
 
 ---
 
 ## Current packages
 
-See [NuGet](https://www.nuget.org/profiles/AIKernel-NET) and [PyPI](https://pypi.org/project/aikernel-net/0.3.0.1/) for current packages.
+See [NuGet](https://www.nuget.org/profiles/AIKernel-NET) and [PyPI](https://pypi.org/project/aikernel-net/0.4.0/) for current packages.
 
 AIKernel is distributed across the following contract, runtime, provider, tool,
 and demo repositories.
@@ -57,7 +57,7 @@ and demo repositories.
 - `AIKernel.Wasm` - browser/WebAssembly runtime and WebGPU provider packages.
 
 For CUDA on Windows x64 and Linux x64, use the CUDA Driver bundled with
-`AIKernel.Kernel` 0.3.0.1. The NVIDIA driver is its only native runtime prerequisite.
+`AIKernel.Kernel` 0.4.0. The NVIDIA driver is its only native runtime prerequisite.
 `AIKernel.Cuda13.0` is the legacy LibTorch reference implementation through 0.1.3.
 Maintenance has ended.
 
@@ -98,7 +98,7 @@ Each layer is published as a separate NuGet package.
 | Core Types | `AIKernel.Enums` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Enums.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Enums/) |
 | Data Models | `AIKernel.Dtos` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Dtos.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Dtos/) |
 | Contracts | `AIKernel.Contracts` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Contracts.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Contracts/) |
-| Image contracts | `AIKernel.Contracts.Images` | 0.1.4 | [Interface guide](src/AIKernel.Contracts.Images/README.md) |
+| Image contracts | `AIKernel.Contracts.Images` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Contracts.Images.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Contracts.Images/) |
 | Abstractions | `AIKernel.Abstractions` | ![NuGet](https://img.shields.io/nuget/v/AIKernel.Abstractions.svg) | [NuGet](https://www.nuget.org/packages/AIKernel.Abstractions/) |
 
 As of `v0.0.4`, Vfs interface contracts are published through `AIKernel.Abstractions`.
@@ -232,19 +232,7 @@ package line.
 
 ## Repository Mapping
 
-AIKernel is organized across multiple repositories.  
-This repository manages the shared contract layer used by all solutions.
-
-| Repository | Responsibility | Example directories/projects | Artifacts | Main dependencies |
-| --- | --- | --- | --- | --- |
-| **AIKernel.NET** | Shared contract layer | `Contracts`, DTOs, Enums | NuGet contract packages | none |
-| **AIKernel.Core** | Core platform | `Core/`, `Kernel/`, `Providers/`, `VfsProviders/`, `Server/`, `Hosting/` | NuGet libraries | **AIKernel.NET** |
-| **AIKernel.SDK** | Client libraries | `AIKernel.SDK` | NuGet client packages | **AIKernel.NET**, **AIKernel.Core** |
-| **AIKernel.Web** | Admin console | `admin-web` | SPA build artifacts | **AIKernel.NET**, **AIKernel.Core** |
-| **AIKernel.Infra** | Deployment definitions | `terraform/`, `k8s/`, `helm/` | Manifests | all repos |
-| **AIKernel.Tools** | Developer tools and CI templates | `cli/`, `generators/`, `ci-templates/` | CLI binaries, CI templates | all repos |
-| **AIKernel.Docs** | Documentation aggregation | `architecture/`, `runbooks/` | Documentation site | all repos |
-| **AIKernel.Enterprise** | Enterprise solutions | `solutions/`, `services/`, `workers/`, `charts/` | Private container images, Helm charts | **AIKernel.NET**, **AIKernel.Core**, **AIKernel.Infra** |
+Find the source repositories in the [public repository list](https://github.com/orgs/AIKernel-NET/repositories?type=public). Use the [installation guide](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE/) to choose contracts, runtime, hosting, and provider packages for your application.
 
 ---
 
